@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Print existing diary entries as well as new pages: each day's text is written
+  on its ruled lines and long entries continue in the next section.
+
 - Show a small page drawing on every layout, days-per-page, notes split and
   booklet choice, with notes and checkboxes side by side, and allow 1 to 4
   days per page.

@@ -62,3 +62,6 @@ day5|Samstag
 day6|Sonntag
 choose_stock|Umschlagpapier auswählen.
 diary|Tagebuch
+new_pages|Neue Seiten
+my_entries|Meine Einträge
+no_entries|In diesem Zeitraum gibt es keine Tagebucheinträge.

@@ -166,6 +166,26 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
         {props.children}
         <section className="printing-layout" onFrame={session.frame}>
           <div className="printing-settings mui-stack">
+            {source.kind === "diary" && source.entry ? (
+              <div className="printing-choices">
+                <Button
+                  id="printing-new-pages"
+                  variant={config.content !== "entries" ? "contained" : "outlined"}
+                  aria-pressed={config.content !== "entries"}
+                  onClick={() => patch({ content: "blank" })}
+                >
+                  {text("new_pages")}
+                </Button>
+                <Button
+                  id="printing-my-entries"
+                  variant={config.content === "entries" ? "contained" : "outlined"}
+                  aria-pressed={config.content === "entries"}
+                  onClick={() => patch({ content: "entries", layout: "notes" })}
+                >
+                  {text("my_entries")}
+                </Button>
+              </div>
+            ) : undefined}
             {source.kind === "diary" ? (
               <div className="printing-fields">
                 <TextField
@@ -211,6 +231,8 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
             ) : undefined}
             {source.kind !== "book" ? (
               <div className="mui-stack">
+                {config.content !== "entries" ? (
+                <>
                 <Typography component="h3">{text("page_layout")}</Typography>
                 <div className="printing-choices printing-examples">
                   {(["notes", "notes_tasks", "tasks"] as const).map((value) => (
@@ -257,10 +279,14 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
                     ))}
                   </div>
                 ) : undefined}
+                </>
+                ) : undefined}
                 <div className="printing-fields">
                   {numeric("lines", "lines")}
                   {numeric("spacing", "spacing")}
                 </div>
+                {config.content !== "entries" ? (
+                <>
                 <Typography component="h3">{text("prefill")}</Typography>
                 <div className="printing-choices">
                   {(["blank", "lists", "habits"] as const).map((value) => (
@@ -312,6 +338,8 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
                 {config.content === "lists"
                   ? toggle("includeCompleted", "completed")
                   : undefined}
+                </>
+                ) : undefined}
               </div>
             ) : undefined}
             {!source.book?.pages[0]?.poster ? (

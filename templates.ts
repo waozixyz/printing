@@ -49,7 +49,10 @@ function selectedTasks(source: PrintSource, config: PrintConfig) {
   const collections =
     config.content === "habits" ? source.habits : source.lists;
   const selected = collections?.[config.list];
-  const tasks = config.content === "blank" ? [] : (selected?.items ?? []);
+  const tasks =
+    config.content === "blank" || config.content === "entries"
+      ? []
+      : (selected?.items ?? []);
   const filtered =
     config.content === "habits"
       ? tasks.map((item) => ({ ...item, checked: false }))
@@ -61,6 +64,41 @@ function selectedTasks(source: PrintSource, config: PrintConfig) {
       .filter((text) => text.trim() !== "")
       .map((text) => ({ text: text.trim(), checked: false })),
   ];
+}
+function entryText(markdown: string): string {
+  const rows: string[] = [];
+  for (const line of markdown.split("\n")) {
+    if (line.includes("![")) continue;
+    let text = line.split("**").join("").split("__").join("");
+    while (text.startsWith("#")) text = text.slice(1);
+    rows.push(text.trim());
+  }
+  return rows.join("\n").trim();
+}
+function entryRows(text: string, limit: number): string[] {
+  const rows: string[] = [];
+  for (const paragraph of text.split("\n")) {
+    let row = "";
+    for (const word of paragraph.split(" ")) {
+      if (word === "") continue;
+      let rest = word;
+      while (rest.length > limit) {
+        if (row !== "") rows.push(row);
+        row = "";
+        rows.push(rest.slice(0, limit));
+        rest = rest.slice(limit);
+      }
+      if (row === "") row = rest;
+      else if (row.length + 1 + rest.length <= limit) row += " " + rest;
+      else {
+        rows.push(row);
+        row = rest;
+      }
+    }
+    rows.push(row);
+  }
+  while (rows.length > 0 && rows[rows.length - 1] === "") rows.pop();
+  return rows;
 }
 function coverPage(title: string, subtitle: string): BookPage {
   return {
@@ -93,7 +131,8 @@ export function buildPlan(
   });
   if (
     !["notes", "notes_tasks", "tasks"].includes(config.layout) ||
-    !["blank", "lists", "habits"].includes(config.content) ||
+    !["blank", "lists", "habits", "entries"].includes(config.content) ||
+    (config.content === "entries" && (source.kind !== "diary" || !source.entry)) ||
     !["white", "blue", "yellow"].includes(config.stock) ||
     !Number.isInteger(config.list) ||
     config.list < 0 ||
@@ -118,6 +157,7 @@ export function buildPlan(
     return error("invalid");
   if (
     config.content !== "blank" &&
+    config.content !== "entries" &&
     !(config.content === "habits" ? source.habits : source.lists)?.[config.list]
   )
     return error("source");
@@ -144,7 +184,39 @@ export function buildPlan(
       return error("space");
     if (config.layout !== "notes" && tasks.length > config.lines)
       return error("tasks_overflow");
-    for (let i = 0; i < dates.length; i += config.daysPerPage) {
+    if (config.content === "entries") {
+      const slots: { date: number; body: string }[] = [];
+      days = 0;
+      for (const date of dates) {
+        const text = entryText(source.entry?.(date) ?? "");
+        if (text === "") continue;
+        days++;
+        const rows = entryRows(text, Math.floor(122.5 / 2));
+        for (let at = 0; at < rows.length; at += config.lines)
+          slots.push({ date, body: rows.slice(at, at + config.lines).join("\n") });
+      }
+      if (slots.length === 0) return error("no_entries");
+      for (let i = 0; i < slots.length; i += config.daysPerPage) {
+        const sections: BookRuleSection[] = [];
+        for (let slot = 0; slot < config.daysPerPage; slot++) {
+          const entry = slots[i + slot];
+          sections.push({
+            x: 14,
+            y: 12 + slot * height,
+            width: 122.5,
+            height: height - 10,
+            heading: entry === undefined ? notesLabel : dateLabel(entry.date),
+            lines: config.lines,
+            spacing: config.spacing,
+            columns: "notes",
+            body: entry?.body,
+            moon:
+              entry !== undefined && config.moons ? moonPhase(entry.date) : undefined,
+          });
+        }
+        pages.push({ caption: "", hideFolio: true, rules: sections });
+      }
+    } else for (let i = 0; i < dates.length; i += config.daysPerPage) {
       const sections: BookRuleSection[] = [];
       for (let half = 0; half < config.daysPerPage; half++) {
         const date = dates[i + half];

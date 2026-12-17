@@ -62,3 +62,6 @@ day5|Saturday
 day6|Sunday
 choose_stock|Choose the cover paper.
 diary|Diary
+new_pages|New pages
+my_entries|My entries
+no_entries|No diary entries in these dates.

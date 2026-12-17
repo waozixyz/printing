@@ -62,3 +62,6 @@ day5|sobota
 day6|neděle
 choose_stock|Vyberte papír na obálku.
 diary|Deník
+new_pages|Nové stránky
+my_entries|Moje záznamy
+no_entries|V těchto dnech nejsou žádné záznamy v deníku.

@@ -62,3 +62,6 @@ day5|星期六
 day6|星期日
 choose_stock|请选择封面纸张。
 diary|日记
+new_pages|新页面
+my_entries|我的日记
+no_entries|这些日期没有日记。

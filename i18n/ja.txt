@@ -62,3 +62,6 @@ day5|土曜日
 day6|日曜日
 choose_stock|表紙の用紙を選んでください。
 diary|日記
+new_pages|新しいページ
+my_entries|自分の記録
+no_entries|この期間の日記はありません。

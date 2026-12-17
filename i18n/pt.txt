@@ -62,3 +62,6 @@ day5|sábado
 day6|domingo
 choose_stock|Escolha o papel da capa.
 diary|Diário
+new_pages|Páginas novas
+my_entries|Minhas entradas
+no_entries|Não há entradas do diário nestas datas.

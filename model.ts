@@ -14,6 +14,7 @@ export interface PrintSource {
   habits?: PrintList[];
   book?: { pages: BookPage[]; font: Resource };
   range?: { start: string; end: string };
+  entry?: (date: number) => string | undefined;
 }
 export type PrintPass = "cover" | "fronts" | "backs";
 export interface PrintConfig {
@@ -24,7 +25,7 @@ export interface PrintConfig {
   spacing: number;
   layout: "notes" | "tasks" | "notes_tasks";
   notesShare: number;
-  content: "blank" | "lists" | "habits";
+  content: "blank" | "lists" | "habits" | "entries";
   list: number;
   taskText: string;
   includeCompleted: boolean;
