@@ -6,9 +6,6 @@
   booklet choice, with notes and checkboxes side by side, and allow 1 to 4
   days per page.
 
-- View exported PDF pages inside the print modal with page navigation and Close,
-  releasing the document when the viewer or print session closes.
-
 - Read ISO dates without a regular expression, so opening Print no longer
   crashes on Android.
 
