@@ -60,3 +60,5 @@ day3|星期四
 day4|星期五
 day5|星期六
 day6|星期日
+choose_stock|请选择封面纸张。
+diary|日记

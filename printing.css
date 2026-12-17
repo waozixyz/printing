@@ -1,4 +1,7 @@
-.printing-dialog .mui-dialog-paper { width: 1180px; max-width: 100%; }
+.mui-dialog.printing-dialog { display: flex; flex-direction: column; width: 96vw; max-width: 1180px; height: 94vh; max-height: 94vh; padding: 0; overflow: hidden; box-sizing: border-box; }
+.printing-dialog .mui-dialog-body { min-height: 0; overflow-y: auto; }
+.printing-dialog .mui-dialog-title { flex-shrink: 0; font-size: 20px; padding: 16px 20px; }
+.printing-dialog .printing-actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid var(--mui-divider); }
 .printing-layout { display: flex; align-items: flex-start; gap: 24px; }
 .printing-settings { flex: 1; min-width: 240px; }
 .printing-preview { flex: 1.2; min-width: 260px; }
@@ -8,6 +11,6 @@
 .printing-choices button { min-height: 44px; }
 .printing-toggle { display: flex; align-items: center; min-height: 44px; cursor: pointer; gap: 8px; }
 .printing-extra { display: flex; flex-direction: column; gap: 8px; }
-.printing-extra textarea { min-height: 84px; border: 1px solid var(--mui-divider); padding: 10px; border-radius: 8px; background: var(--mui-background); color: var(--mui-text); font: inherit; }
+.printing-extra textarea { width: 100%; box-sizing: border-box; min-height: 84px; border: 1px solid var(--mui-divider); padding: 10px; border-radius: 8px; background: var(--mui-background); color: var(--mui-text); font: inherit; }
 .printing-preview-paper { border: 1px solid var(--mui-divider); box-shadow: 0 2px 8px #0002; min-height: 200px; }
-@media (max-width: 760px) { .printing-layout { flex-direction: column; } .printing-settings,.printing-preview { width: 100%; min-width: 0; } }
+@media (max-width: 760px) { .printing-layout,.printing-fields { flex-direction: column; } .printing-settings,.printing-preview { width: 100%; min-width: 0; } .printing-fields > * { width: 100%; } .printing-dialog .printing-actions button { flex: 1 1 140px; min-width: 140px; } }

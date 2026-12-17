@@ -60,3 +60,5 @@ day3|목요일
 day4|금요일
 day5|토요일
 day6|일요일
+choose_stock|표지 용지를 선택하세요.
+diary|일기

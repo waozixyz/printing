@@ -19,7 +19,7 @@ export function PrintButton(props: { session: PrintSession; label?: string }) {
   return (
     <IconButton
       aria-label={props.label ?? t(props.session.locale(), "print")}
-      onClick={() => props.session.open()}
+      onClick={props.session.open}
     >
       <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true">
         <path
@@ -233,7 +233,9 @@ export function PrintPanel(props: {
                       <Button
                         key={stock}
                         variant={
-                          config.stock === stock ? "contained" : "outlined"
+                          config.stock === stock && session.stockConfirmed.value
+                            ? "contained"
+                            : "outlined"
                         }
                         aria-pressed={config.stock === stock}
                         onClick={() => patch({ stock })}
@@ -244,6 +246,9 @@ export function PrintPanel(props: {
                   </div>
                 ) : undefined}
               </>
+            ) : undefined}
+            {config.cover && !session.stockConfirmed.value ? (
+              <Alert severity="info">{text("choose_stock")}</Alert>
             ) : undefined}
             {source.kind === "diary" ? (
               <div>
@@ -376,23 +381,33 @@ export function PrintPanel(props: {
           </div>
         </section>
       </DialogContent>
-      <DialogActions>
+      <DialogActions className="printing-actions">
         <Button onClick={() => session.close()}>{text("close")}</Button>
         <Button
-          disabled={!!plan.error}
+          disabled={
+            !!plan.error || (config.cover && !session.stockConfirmed.value)
+          }
           onClick={() => session.exportDirectory()}
         >
           {text("export")}
         </Button>
         <Button
-          disabled={!!plan.error || !session.sides()}
+          disabled={
+            !!plan.error ||
+            !session.sides() ||
+            (config.cover && !session.stockConfirmed.value)
+          }
           onClick={session.revealPass}
         >
           {text("open_pdf")}
         </Button>
         <Button
           variant="contained"
-          disabled={!!plan.error || !session.sides()}
+          disabled={
+            !!plan.error ||
+            !session.sides() ||
+            (config.cover && !session.stockConfirmed.value)
+          }
           onClick={session.printPass}
         >
           {text("print_pass")}

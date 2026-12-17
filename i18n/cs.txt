@@ -60,3 +60,5 @@ day3|čtvrtek
 day4|pátek
 day5|sobota
 day6|neděle
+choose_stock|Vyberte papír na obálku.
+diary|Deník

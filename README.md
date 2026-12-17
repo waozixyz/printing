@@ -13,6 +13,15 @@ Print at 100%, one side at a time. Reload the stack with its first sheet feeding
 first for backs. Test your printer reload orientation with two sheets before a
 whole booklet. Physical printer reload has not been verified by this project.
 
-Development verification: TypeScript and formatting pass. The native app builds and the booklet plan regression suite passes. Physical
-PDF export, mobile layout and Android integration are still under verification.
-The initial package commit exists to let consumers declare the real dependency.
+Development verification: TypeScript, the native app build and 26 booklet-plan
+assertions pass. The native export fixture creates and reopens all nine PDFs
+for three independent parts, with all fourteen December test dates and saved
+habit names. These PDFs have been rendered and visually reviewed. No printer
+job is submitted by the checks. Android runtime and device checks are reported
+separately by the consuming apps.
+
+PDFs use the portable print provider. Export produces a directory containing
+`part_1`, `part_2`, etc., each with `01_cover.pdf`, `02_body_fronts.pdf` and
+`03_body_backs.pdf`. Cover color previews represent the selected paper; they do
+not paint a colored background into the PDF. Book covers require a fresh paper
+stock selection each time the panel is opened.

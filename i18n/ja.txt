@@ -60,3 +60,5 @@ day3|木曜日
 day4|金曜日
 day5|土曜日
 day6|日曜日
+choose_stock|表紙の用紙を選んでください。
+diary|日記

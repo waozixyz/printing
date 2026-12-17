@@ -60,3 +60,5 @@ day3|Donnerstag
 day4|Freitag
 day5|Samstag
 day6|Sonntag
+choose_stock|Umschlagpapier auswählen.
+diary|Tagebuch

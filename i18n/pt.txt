@@ -60,3 +60,5 @@ day3|quinta-feira
 day4|sexta-feira
 day5|sábado
 day6|domingo
+choose_stock|Escolha o papel da capa.
+diary|Diário

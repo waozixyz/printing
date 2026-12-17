@@ -60,3 +60,5 @@ day3|Thursday
 day4|Friday
 day5|Saturday
 day6|Sunday
+choose_stock|Choose the cover paper.
+diary|Diary

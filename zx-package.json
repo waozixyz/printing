@@ -18,8 +18,8 @@
   },
   "dependencies": {
     "ziran/print": "latest",
-    "ziran/process": "latest",
     "ziran/mui": "latest",
+    "ziran/react": "latest",
     "ziran/i18n": "latest",
     "ziran/time": "latest",
     "ziran/json": "latest"
