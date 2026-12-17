@@ -106,7 +106,7 @@ export function buildPlan(
     config.parts < 1 ||
     config.parts > 12 ||
     !Number.isInteger(config.daysPerPage) ||
-    ![1, 2, 4].includes(config.daysPerPage) ||
+    ![1, 2, 3, 4].includes(config.daysPerPage) ||
     !Number.isInteger(config.lines) ||
     config.lines < 1 ||
     config.lines > 40 ||

@@ -2,7 +2,7 @@ print|Drucken
 configure|Druckeinstellungen
 start|Beginn (JJJJ-MM-TT)
 end|Ende (JJJJ-MM-TT)
-days|Tage pro Seite (1, 2 oder 4)
+days|Tage pro Seite
 page_layout|Seitenaufteilung
 notes|Notizen
 notes_tasks|Notizen + Kästchen

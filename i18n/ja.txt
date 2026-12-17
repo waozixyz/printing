@@ -2,7 +2,7 @@ print|印刷
 configure|印刷設定
 start|開始日 (YYYY-MM-DD)
 end|終了日 (YYYY-MM-DD)
-days|1ページの日数 (1・2・4)
+days|1ページの日数
 page_layout|ページ構成
 notes|メモ
 notes_tasks|メモ＋チェック欄

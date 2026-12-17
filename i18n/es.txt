@@ -2,7 +2,7 @@ print|Imprimir
 configure|Configurar impresión
 start|Inicio (AAAA-MM-DD)
 end|Fin (AAAA-MM-DD)
-days|Días por página (1, 2 o 4)
+days|Días por página
 page_layout|Diseño de página
 notes|Notas
 notes_tasks|Notas + casillas

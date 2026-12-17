@@ -44,6 +44,82 @@ export function PrintButton(props: {
     </IconButton>
   );
 }
+function sketchContent(
+  layout: PrintConfig["layout"],
+  days: number,
+  share: number,
+  left: number,
+  width: number
+): string {
+  const section = 76 / days;
+  const inner = width - 8;
+  const notes = layout === "notes" ? inner : layout === "tasks" ? 0 : Math.round(inner * share);
+  const tasksLeft = left + 4 + (layout === "notes_tasks" ? notes + 3 : 0);
+  const tasksWidth = left + width - 4 - tasksLeft;
+  let d = "";
+  for (let row = 0; row < days; row++) {
+    const top = 4 + row * section;
+    const first = top + 9;
+    const last = top + section - 3;
+    d += "M" + (left + 4) + " " + (top + 5) + "h" + Math.round(width * 0.35);
+    if (notes > 0) {
+      for (let y = first; y <= last; y += 3) {
+        d += "M" + (left + 4) + " " + y + "h" + notes;
+      }
+    }
+    if (layout !== "notes") {
+      for (let y = first - 1; y + 4 <= last; y += 6) {
+        d += "M" + tasksLeft + " " + y + "h4v4h-4zM" + (tasksLeft + 7) + " " + (y + 2) + "h" + (tasksWidth - 7);
+      }
+    }
+    if (layout === "notes_tasks") {
+      d += "M" + (left + 5.5 + notes) + " " + first + "V" + last;
+    }
+  }
+  return d;
+}
+
+function PageSketch(props: {
+  layout: PrintConfig["layout"];
+  days: number;
+  share: number;
+  booklet?: boolean;
+}) {
+  const wide = props.booklet === true;
+  const width = wide ? 112 : 56;
+  const content = wide
+    ? sketchContent(props.layout, props.days, props.share, 2, 56) +
+      sketchContent(props.layout, props.days, props.share, 58, 56)
+    : sketchContent(props.layout, props.days, props.share, 2, 56);
+  return (
+    <svg
+      width={wide ? 68 : 36}
+      height={52}
+      viewBox={"0 0 " + (width + 4) + " 84"}
+      aria-hidden="true"
+      className="printing-sketch"
+    >
+      <path
+        d={"M2 2h" + width + "v80h-" + width + "z"}
+        fill="#ffffff"
+        stroke="#8a8a8a"
+        stroke-width={1.5}
+      />
+      {wide ? <path d="M58 2v80" stroke="#b5b5b5" stroke-width={1} /> : undefined}
+      <path d={content} fill="none" stroke="#4d4d4d" stroke-width={1.2} />
+    </svg>
+  );
+}
+
+function Option(props: { sketch: unknown; label: string }) {
+  return (
+    <span className="printing-option">
+      {props.sketch}
+      <span>{props.label}</span>
+    </span>
+  );
+}
+
 export function PrintPanel(props: { session: PrintSession; children?: unknown }) {
   const session = props.session;
   if (!session.opened.value || !session.config.value)
@@ -55,7 +131,7 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
     plan = session.plan(),
     part = plan.parts[session.part.value];
   const patch = (change: Partial<PrintConfig>) => session.configure(change);
-  function numeric(key: "daysPerPage" | "lines" | "spacing" | "parts", label: string) {
+  function numeric(key: "lines" | "spacing" | "parts", label: string) {
     return (
       <TextField
         id={"printing-" + key}
@@ -104,13 +180,39 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
                   value={config.end}
                   onChange={(event) => patch({ end: event.target.value })}
                 />
-                {numeric("daysPerPage", "days")}
+              </div>
+            ) : undefined}
+            {source.kind === "diary" ? (
+              <div className="mui-stack">
+                <Typography component="h3">{text("days")}</Typography>
+                <div className="printing-choices printing-examples">
+                  {[1, 2, 3, 4].map((value) => (
+                    <Button
+                      key={value}
+                      id={"printing-days-" + value}
+                      variant={config.daysPerPage === value ? "contained" : "outlined"}
+                      aria-pressed={config.daysPerPage === value}
+                      onClick={() => patch({ daysPerPage: value })}
+                    >
+                      <Option
+                        sketch={
+                          <PageSketch
+                            layout={config.layout}
+                            days={value}
+                            share={config.notesShare}
+                          />
+                        }
+                        label={String(value)}
+                      />
+                    </Button>
+                  ))}
+                </div>
               </div>
             ) : undefined}
             {source.kind !== "book" ? (
               <div className="mui-stack">
                 <Typography component="h3">{text("page_layout")}</Typography>
-                <div className="printing-choices">
+                <div className="printing-choices printing-examples">
                   {(["notes", "notes_tasks", "tasks"] as const).map((value) => (
                     <Button
                       key={value}
@@ -118,12 +220,21 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
                       aria-pressed={config.layout === value}
                       onClick={() => patch({ layout: value })}
                     >
-                      {text(value)}
+                      <Option
+                        sketch={
+                          <PageSketch
+                            layout={value}
+                            days={source.kind === "diary" ? config.daysPerPage : 1}
+                            share={config.notesShare}
+                          />
+                        }
+                        label={text(value)}
+                      />
                     </Button>
                   ))}
                 </div>
                 {config.layout === "notes_tasks" ? (
-                  <div className="printing-choices">
+                  <div className="printing-choices printing-examples">
                     <span>{text("notes_space")}</span>
                     {[0.25, 0.5, 0.75].map((value) => (
                       <Button
@@ -132,7 +243,16 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
                         aria-pressed={config.notesShare === value}
                         onClick={() => patch({ notesShare: value })}
                       >
-                        {String(Math.round(value * 100)) + "%"}
+                        <Option
+                          sketch={
+                            <PageSketch
+                              layout="notes_tasks"
+                              days={source.kind === "diary" ? config.daysPerPage : 1}
+                              share={value}
+                            />
+                          }
+                          label={String(Math.round(value * 100)) + "%"}
+                        />
                       </Button>
                     ))}
                   </div>
@@ -199,18 +319,37 @@ export function PrintPanel(props: { session: PrintSession; children?: unknown })
             ) : undefined}
             {!source.book?.pages[0]?.poster ? (
               <>
-                <div className="printing-choices">
+                <div className="printing-choices printing-examples">
                   <Button
                     variant={config.booklet ? "contained" : "outlined"}
                     onClick={() => patch({ booklet: true, turns: 1 })}
                   >
-                    {text("booklet")}
+                    <Option
+                      sketch={
+                        <PageSketch
+                          layout={config.layout}
+                          days={source.kind === "diary" ? config.daysPerPage : 1}
+                          share={config.notesShare}
+                          booklet={true}
+                        />
+                      }
+                      label={text("booklet")}
+                    />
                   </Button>
                   <Button
                     variant={!config.booklet ? "contained" : "outlined"}
                     onClick={() => patch({ booklet: false, turns: 0 })}
                   >
-                    {text("a4")}
+                    <Option
+                      sketch={
+                        <PageSketch
+                          layout={config.layout}
+                          days={source.kind === "diary" ? config.daysPerPage : 1}
+                          share={config.notesShare}
+                        />
+                      }
+                      label={text("a4")}
+                    />
                   </Button>
                 </div>
                 {toggle("cover", "cover")}

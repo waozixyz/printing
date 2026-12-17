@@ -2,7 +2,7 @@ print|인쇄
 configure|인쇄 설정
 start|시작일 (YYYY-MM-DD)
 end|종료일 (YYYY-MM-DD)
-days|페이지당 일수 (1, 2, 4)
+days|페이지당 일수
 page_layout|페이지 구성
 notes|메모
 notes_tasks|메모 + 체크박스

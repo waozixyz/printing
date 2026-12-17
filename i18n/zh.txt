@@ -2,7 +2,7 @@ print|打印
 configure|打印设置
 start|开始日期 (YYYY-MM-DD)
 end|结束日期 (YYYY-MM-DD)
-days|每页天数 (1、2 或 4)
+days|每页天数
 page_layout|页面布局
 notes|笔记
 notes_tasks|笔记＋复选框

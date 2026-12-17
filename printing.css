@@ -9,6 +9,9 @@
 .printing-fields .mui-field { flex: 1; min-width: 120px; }
 .printing-choices { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .printing-choices button { min-height: 44px; }
+.printing-examples button { padding: 8px 12px; height: auto; white-space: normal; text-transform: none; }
+.printing-option { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 120px; text-align: center; white-space: normal; }
+.printing-sketch { display: block; }
 .printing-toggle { display: flex; align-items: center; min-height: 44px; cursor: pointer; gap: 8px; }
 .printing-extra { display: flex; flex-direction: column; gap: 8px; }
 .printing-extra textarea { width: 100%; box-sizing: border-box; min-height: 84px; border: 1px solid var(--mui-divider); padding: 10px; border-radius: 8px; background: var(--mui-background); color: var(--mui-text); font: inherit; }

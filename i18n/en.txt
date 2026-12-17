@@ -2,7 +2,7 @@ print|Print
 configure|Print settings
 start|Start date (YYYY-MM-DD)
 end|End date (YYYY-MM-DD)
-days|Days per page (1, 2 or 4)
+days|Days per page
 page_layout|Page layout
 notes|Notes
 notes_tasks|Notes + checkboxes

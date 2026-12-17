@@ -2,7 +2,7 @@ print|Imprimer
 configure|Réglages d’impression
 start|Début (AAAA-MM-JJ)
 end|Fin (AAAA-MM-JJ)
-days|Jours par page (1, 2 ou 4)
+days|Jours par page
 page_layout|Mise en page
 notes|Notes
 notes_tasks|Notes + cases

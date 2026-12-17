@@ -2,7 +2,7 @@ print|Tisk
 configure|Nastavení tisku
 start|Od (RRRR-MM-DD)
 end|Do (RRRR-MM-DD)
-days|Dní na stránku (1, 2 nebo 4)
+days|Dní na stránku
 page_layout|Rozvržení stránky
 notes|Poznámky
 notes_tasks|Poznámky + políčka
