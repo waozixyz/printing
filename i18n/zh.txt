@@ -1,0 +1,62 @@
+print|打印
+configure|打印设置
+start|开始日期 (YYYY-MM-DD)
+end|结束日期 (YYYY-MM-DD)
+days|每页天数 (1、2 或 4)
+page_layout|页面布局
+notes|笔记
+notes_tasks|笔记＋复选框
+tasks|复选框
+notes_space|笔记宽度
+lines|书写行数
+spacing|行距 (毫米)
+prefill|预填内容
+blank|空白行
+lists|列表
+habits|习惯
+add_tasks|额外任务，每行一项
+completed|包含已完成任务
+parts|独立装订册数
+booklet|A5 折叠小册子
+a4|A4 页面
+cover|单独封面
+white|白纸
+blue|蓝纸
+yellow|黄纸
+moon|月相图标
+southern|南半球
+marks|折叠和装订标记
+reverse|反转背面纸张顺序
+part|分册
+pages|内页
+sheets|内页纸张
+notes_pages|补充的横线笔记页
+blank_pages|章节对齐空白页
+fronts|正面
+backs|背面
+preview|纸张预览
+preview_error|无法生成预览。
+previous|上一页
+next|下一页
+rotate|旋转纸张
+close|关闭
+export|导出所有分册
+open_pdf|打开 PDF
+print_pass|打印所选批次
+invalid|请检查数值设置。
+source|此来源不可用。
+dates|请输入十年以内的有效日期范围。
+space|请减少行数、行距或每页天数。
+tasks_overflow|每天任务过多，请增加行数或选择较短列表。
+pagination|小册子页数必须为四的倍数。
+failed|打印或导出失败。
+exported|已导出
+submitted|已发送至打印机
+instructions|按100%比例单面打印。先用所选纸张打印封面，再打印全部正面。重新放纸时让第一张先进入，再打印背面。各分册分别折叠装订。请先用两张纸验证放纸方向。
+day0|星期一
+day1|星期二
+day2|星期三
+day3|星期四
+day4|星期五
+day5|星期六
+day6|星期日

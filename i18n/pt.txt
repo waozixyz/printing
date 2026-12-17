@@ -1,0 +1,62 @@
+print|Imprimir
+configure|Configurar impressão
+start|Início (AAAA-MM-DD)
+end|Fim (AAAA-MM-DD)
+days|Dias por página (1, 2 ou 4)
+page_layout|Layout da página
+notes|Notas
+notes_tasks|Notas + caixas
+tasks|Caixas
+notes_space|Largura das notas
+lines|Linhas de escrita
+spacing|Espaçamento (mm)
+prefill|Preencher com
+blank|Linhas vazias
+lists|Listas
+habits|Hábitos
+add_tasks|Mais tarefas, uma por linha
+completed|Incluir tarefas concluídas
+parts|Partes grampeadas separadamente
+booklet|Livreto A5 dobrado
+a4|Páginas A4
+cover|Capa separada
+white|Papel branco
+blue|Papel azul
+yellow|Papel amarelo
+moon|Ícones da lua
+southern|Hemisfério sul
+marks|Marcas de dobra e grampo
+reverse|Inverter ordem dos versos
+part|Parte
+pages|páginas internas
+sheets|folhas internas
+notes_pages|páginas de notas adicionadas
+blank_pages|páginas em branco para capítulos
+fronts|Frentes
+backs|Versos
+preview|Prévia da folha
+preview_error|Não foi possível gerar a prévia.
+previous|Anterior
+next|Próximo
+rotate|Girar folha
+close|Fechar
+export|Exportar todas as partes
+open_pdf|Abrir PDF
+print_pass|Imprimir passagem selecionada
+invalid|Verifique os valores numéricos.
+source|Esta fonte está indisponível.
+dates|Insira datas válidas, até dez anos.
+space|Reduza linhas, espaçamento ou dias por página.
+tasks_overflow|Tarefas demais por dia. Adicione linhas ou escolha uma lista menor.
+pagination|As páginas devem ser múltiplas de quatro.
+failed|Falha na impressão ou exportação.
+exported|Exportado
+submitted|Enviado à impressora
+instructions|Imprima a 100%, um lado por vez. Capa no papel escolhido, depois todas as frentes. Recoloque para alimentar primeiro a primeira folha e imprima os versos. Dobre e grampeie cada parte separadamente. Teste a orientação com duas folhas.
+day0|segunda-feira
+day1|terça-feira
+day2|quarta-feira
+day3|quinta-feira
+day4|sexta-feira
+day5|sábado
+day6|domingo

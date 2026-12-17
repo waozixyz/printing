@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "name": "waozi/printing",
+  "description": "Shared printable Diary, Lists, Habits and book configuration, preview and booklet export.",
+  "entries": {
+    "embedded": {
+      "source": "embedded.tsx",
+      "kind": "library"
+    },
+    "model": {
+      "source": "model.ts",
+      "kind": "library"
+    },
+    "imposition": {
+      "source": "imposition.ts",
+      "kind": "library"
+    }
+  },
+  "dependencies": {
+    "ziran/print": "latest",
+    "ziran/process": "latest",
+    "ziran/mui": "latest",
+    "ziran/i18n": "latest",
+    "ziran/time": "latest",
+    "ziran/json": "latest"
+  },
+  "assets": [
+    "printing.css",
+    "print-font.bin",
+    "FONT-NOTICE.md",
+    "i18n/cs.txt",
+    "i18n/de.txt",
+    "i18n/en.txt",
+    "i18n/es.txt",
+    "i18n/fr.txt",
+    "i18n/ja.txt",
+    "i18n/ko.txt",
+    "i18n/pt.txt",
+    "i18n/ru.txt",
+    "i18n/zh.txt",
+    "FONT-LICENSE.txt"
+  ]
+}

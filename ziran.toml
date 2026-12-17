@@ -1,0 +1,22 @@
+[app]
+id = "printing"
+source = "app.tsx"
+api = 1
+sequence = 1
+ui = true
+
+[dependencies]
+"ziran/print" = "27457d30432d5d76869fd41ac650dbc8d86c47f5"
+"ziran/process" = "333f5d3eb04f2ab828c2c5f465bb9e925bbadf76"
+"ziran/mui" = "6f0ff8df55cf6afda24ba7e09c1168263df037f3"
+"ziran/i18n" = "1621a1c2c0e52de60166ba16be4c4991d5e087b7"
+"ziran/time" = "d921beb02bdbb6c57f8092a7e1be1ee8b2b041c9"
+"ziran/json" = "5bc4e9fa72192e856b294677035b1f18ed32f784"
+
+[sources]
+"ziran/print" = "../../ziran/modules/print"
+"ziran/process" = "../../ziran/modules/process"
+"ziran/mui" = "../../ziran/modules/mui"
+"ziran/i18n" = "../../ziran/modules/i18n"
+"ziran/time" = "../../ziran/modules/time"
+"ziran/json" = "../../ziran/modules/json"

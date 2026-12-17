@@ -1,0 +1,62 @@
+print|Tisk
+configure|Nastavení tisku
+start|Od (RRRR-MM-DD)
+end|Do (RRRR-MM-DD)
+days|Dní na stránku (1, 2 nebo 4)
+page_layout|Rozvržení stránky
+notes|Poznámky
+notes_tasks|Poznámky + políčka
+tasks|Políčka
+notes_space|Šířka poznámek
+lines|Řádky
+spacing|Rozestup řádků (mm)
+prefill|Předvyplnit
+blank|Prázdné řádky
+lists|Seznamy
+habits|Návyky
+add_tasks|Další úkoly, každý na řádek
+completed|Včetně hotových úkolů
+parts|Samostatně sešité části
+booklet|Skládaný sešit A5
+a4|Stránky A4
+cover|Samostatná obálka
+white|Bílý papír
+blue|Modrý papír
+yellow|Žlutý papír
+moon|Ikony Měsíce
+southern|Jižní polokoule
+marks|Značky ohybu a sešití
+reverse|Obrátit pořadí rubů
+part|Část
+pages|vnitřních stránek
+sheets|vnitřních listů
+notes_pages|přidaných stránek poznámek
+blank_pages|prázdných stran před kapitolou
+fronts|Líce
+backs|Ruby
+preview|Náhled listu
+preview_error|Náhled se nepodařilo vykreslit.
+previous|Předchozí
+next|Další
+rotate|Otočit list
+close|Zavřít
+export|Exportovat všechny části
+open_pdf|Otevřít PDF
+print_pass|Tisknout vybraný průchod
+invalid|Zkontrolujte číselné hodnoty.
+source|Tento zdroj není dostupný.
+dates|Zadejte platné období do deseti let.
+space|Snižte počet řádků, rozestup nebo dnů na stránku.
+tasks_overflow|Příliš mnoho úkolů na den. Přidejte řádky nebo zkraťte seznam.
+pagination|Počet stran musí být násobek čtyř.
+failed|Tisk nebo export selhal.
+exported|Exportováno
+submitted|Odesláno do tiskárny
+instructions|Tiskněte na 100%, vždy jednu stranu. Obálku na vybraný papír, pak všechny líce. Vložte balík první stranou napřed a vytiskněte ruby. Každou část složte a sešijte zvlášť. Směr nejprve ověřte na dvou listech.
+day0|pondělí
+day1|úterý
+day2|středa
+day3|čtvrtek
+day4|pátek
+day5|sobota
+day6|neděle

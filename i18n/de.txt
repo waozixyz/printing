@@ -1,0 +1,62 @@
+print|Drucken
+configure|Druckeinstellungen
+start|Beginn (JJJJ-MM-TT)
+end|Ende (JJJJ-MM-TT)
+days|Tage pro Seite (1, 2 oder 4)
+page_layout|Seitenaufteilung
+notes|Notizen
+notes_tasks|Notizen + Kästchen
+tasks|Kästchen
+notes_space|Notizbreite
+lines|Schreibzeilen
+spacing|Zeilenabstand (mm)
+prefill|Vorbelegen
+blank|Leere Zeilen
+lists|Listen
+habits|Gewohnheiten
+add_tasks|Weitere Aufgaben, eine pro Zeile
+completed|Erledigte Aufgaben einschließen
+parts|Einzeln geheftete Teile
+booklet|Gefaltetes A5-Heft
+a4|A4-Seiten
+cover|Separater Umschlag
+white|Weißes Papier
+blue|Blaues Papier
+yellow|Gelbes Papier
+moon|Mondsymbole
+southern|Südhalbkugel
+marks|Falz- und Heftmarken
+reverse|Blattrückseiten umgekehrt
+part|Teil
+pages|Innenseiten
+sheets|Innenblätter
+notes_pages|ergänzte linierte Notizseiten
+blank_pages|Leerseiten für Kapitelanfänge
+fronts|Vorderseiten
+backs|Rückseiten
+preview|Blattvorschau
+preview_error|Vorschau konnte nicht erstellt werden.
+previous|Zurück
+next|Weiter
+rotate|Blatt drehen
+close|Schließen
+export|Alle Teile exportieren
+open_pdf|PDF öffnen
+print_pass|Ausgewählten Durchgang drucken
+invalid|Zahleinstellungen prüfen.
+source|Quelle nicht verfügbar.
+dates|Gültigen Zeitraum bis zehn Jahre eingeben.
+space|Zeilen, Abstand oder Tage pro Seite reduzieren.
+tasks_overflow|Zu viele Aufgaben pro Tag. Mehr Zeilen oder kürzere Liste wählen.
+pagination|Heftseiten müssen durch vier teilbar sein.
+failed|Drucken oder Export fehlgeschlagen.
+exported|Exportiert
+submitted|An Drucker gesendet
+instructions|Mit 100% einseitig drucken. Umschlag auf gewähltem Papier, dann alle Vorderseiten. Stapel so einlegen, dass Blatt 1 zuerst eingezogen wird, dann Rückseiten drucken. Teile einzeln falzen und heften. Einzug zuerst mit zwei Blättern testen.
+day0|Montag
+day1|Dienstag
+day2|Mittwoch
+day3|Donnerstag
+day4|Freitag
+day5|Samstag
+day6|Sonntag

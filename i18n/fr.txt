@@ -1,0 +1,62 @@
+print|Imprimer
+configure|Réglages d’impression
+start|Début (AAAA-MM-JJ)
+end|Fin (AAAA-MM-JJ)
+days|Jours par page (1, 2 ou 4)
+page_layout|Mise en page
+notes|Notes
+notes_tasks|Notes + cases
+tasks|Cases
+notes_space|Largeur des notes
+lines|Lignes d’écriture
+spacing|Interligne (mm)
+prefill|Préremplir
+blank|Lignes vides
+lists|Listes
+habits|Habitudes
+add_tasks|Autres tâches, une par ligne
+completed|Inclure les tâches terminées
+parts|Livret(s) agrafé(s) séparément
+booklet|Livret A5 plié
+a4|Pages A4
+cover|Couverture séparée
+white|Papier blanc
+blue|Papier bleu
+yellow|Papier jaune
+moon|Icônes de lune
+southern|Hémisphère sud
+marks|Repères de pli et d’agrafage
+reverse|Inverser l’ordre des versos
+part|Partie
+pages|pages intérieures
+sheets|feuilles intérieures
+notes_pages|pages de notes ajoutées
+blank_pages|pages blanches d’alignement
+fronts|Rectos
+backs|Versos
+preview|Aperçu de la feuille
+preview_error|Impossible d’afficher l’aperçu.
+previous|Précédent
+next|Suivant
+rotate|Tourner la feuille
+close|Fermer
+export|Exporter toutes les parties
+open_pdf|Ouvrir le PDF
+print_pass|Imprimer la passe choisie
+invalid|Vérifiez les valeurs numériques.
+source|Cette source est indisponible.
+dates|Saisissez une période valide de dix ans maximum.
+space|Réduisez les lignes, l’interligne ou les jours par page.
+tasks_overflow|Trop de tâches par jour. Ajoutez des lignes ou choisissez une liste plus courte.
+pagination|Le nombre de pages doit être un multiple de quatre.
+failed|Échec de l’impression ou de l’export.
+exported|Exporté
+submitted|Envoyé à l’imprimante
+instructions|Imprimez à 100%, une face à la fois. Couverture sur le papier choisi, puis tous les rectos. Rechargez la première feuille en premier et imprimez les versos. Pliez et agrafez chaque partie séparément. Testez le sens avec deux feuilles.
+day0|lundi
+day1|mardi
+day2|mercredi
+day3|jeudi
+day4|vendredi
+day5|samedi
+day6|dimanche

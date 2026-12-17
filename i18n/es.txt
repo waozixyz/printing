@@ -1,0 +1,62 @@
+print|Imprimir
+configure|Configurar impresión
+start|Inicio (AAAA-MM-DD)
+end|Fin (AAAA-MM-DD)
+days|Días por página (1, 2 o 4)
+page_layout|Diseño de página
+notes|Notas
+notes_tasks|Notas + casillas
+tasks|Casillas
+notes_space|Ancho de notas
+lines|Renglones
+spacing|Espaciado (mm)
+prefill|Rellenar con
+blank|Filas vacías
+lists|Listas
+habits|Hábitos
+add_tasks|Más tareas, una por línea
+completed|Incluir tareas completadas
+parts|Partes grapadas por separado
+booklet|Cuadernillo A5 doblado
+a4|Páginas A4
+cover|Cubierta separada
+white|Papel blanco
+blue|Papel azul
+yellow|Papel amarillo
+moon|Iconos de la luna
+southern|Hemisferio sur
+marks|Marcas de pliegue y grapas
+reverse|Invertir orden de reversos
+part|Parte
+pages|páginas interiores
+sheets|hojas interiores
+notes_pages|páginas de notas añadidas
+blank_pages|blancos para alinear capítulos
+fronts|Anversos
+backs|Reversos
+preview|Vista de la hoja
+preview_error|No se pudo mostrar la vista previa.
+previous|Anterior
+next|Siguiente
+rotate|Girar hoja
+close|Cerrar
+export|Exportar todas las partes
+open_pdf|Abrir PDF
+print_pass|Imprimir pasada seleccionada
+invalid|Revisa los valores numéricos.
+source|Esta fuente no está disponible.
+dates|Introduce fechas válidas, hasta diez años.
+space|Reduce filas, espaciado o días por página.
+tasks_overflow|Demasiadas tareas por día. Añade filas o elige una lista más corta.
+pagination|Las páginas deben ser múltiplo de cuatro.
+failed|Falló la impresión o exportación.
+exported|Exportado
+submitted|Enviado a la impresora
+instructions|Imprime al 100%, una cara cada vez. Primero la cubierta en su papel y luego todos los anversos. Recarga para que entre primero la primera hoja e imprime reversos. Dobla y grapa cada parte por separado. Comprueba la orientación con dos hojas.
+day0|lunes
+day1|martes
+day2|miércoles
+day3|jueves
+day4|viernes
+day5|sábado
+day6|domingo

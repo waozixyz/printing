@@ -1,0 +1,62 @@
+print|Print
+configure|Print settings
+start|Start date (YYYY-MM-DD)
+end|End date (YYYY-MM-DD)
+days|Days per page (1, 2 or 4)
+page_layout|Page layout
+notes|Notes
+notes_tasks|Notes + checkboxes
+tasks|Checkboxes
+notes_space|Notes width
+lines|Writing rows
+spacing|Line spacing (mm)
+prefill|Prefill
+blank|Empty rows
+lists|Lists
+habits|Habits
+add_tasks|Extra tasks, one per line
+completed|Include completed tasks
+parts|Independently stapled parts
+booklet|A5 folded booklet
+a4|A4 pages
+cover|Separate cover
+white|White paper
+blue|Blue paper
+yellow|Yellow paper
+moon|Moon icons
+southern|Southern hemisphere
+marks|Fold and staple marks
+reverse|Reverse back-pass sheet order
+part|Part
+pages|body pages
+sheets|body sheets
+notes_pages|added ruled Notes pages
+blank_pages|chapter alignment blanks
+fronts|Fronts
+backs|Backs
+preview|Physical sheet preview
+preview_error|Preview could not be rendered.
+previous|Previous
+next|Next
+rotate|Rotate sheet
+close|Close
+export|Export all parts
+open_pdf|Open PDF
+print_pass|Print selected pass
+invalid|Check the numeric settings.
+source|This source is unavailable.
+dates|Enter a valid date range, up to ten years.
+space|Reduce rows, spacing or days per page.
+tasks_overflow|Too many tasks for each day. Add rows or choose a shorter list.
+pagination|Booklet pages must be a multiple of four.
+failed|Print or export failed.
+exported|Exported
+submitted|Submitted to the printer
+instructions|Print at 100%, one side at a time. Print the cover on its chosen stock, then the whole fronts stack. Reload so the first sheet feeds first and print backs. Fold and staple each part separately. Verify reload orientation with two sheets first.
+day0|Monday
+day1|Tuesday
+day2|Wednesday
+day3|Thursday
+day4|Friday
+day5|Saturday
+day6|Sunday
