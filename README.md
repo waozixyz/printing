@@ -13,12 +13,18 @@ Print at 100%, one side at a time. Reload the stack with its first sheet feeding
 first for backs. Test your printer reload orientation with two sheets before a
 whole booklet. Physical printer reload has not been verified by this project.
 
-Development verification: TypeScript, the native app build and 26 booklet-plan
+Development verification: TypeScript, the native app build and 27 booklet-plan
 assertions pass. The native export fixture creates and reopens all nine PDFs
 for three independent parts, with all fourteen December test dates and saved
 habit names. These PDFs have been rendered and visually reviewed. No printer
 job is submitted by the checks. Android runtime and device checks are reported
 separately by the consuming apps.
+
+`tests/export-headless.ts` runs the PDF export fixture without a window.
+Build it with `ziran build tests/export-headless.ts --target native`, run the
+result with display variables unset, then pass its printed directory to
+`python3 tests/verify-exports.py DIRECTORY` to check actual PDF dates,
+weekdays, habit names and A4 dimensions.
 
 PDFs use the portable print provider. Export produces a directory containing
 `part_1`, `part_2`, etc., each with `01_cover.pdf`, `02_body_fronts.pdf` and

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Convert calendar dates to day ordinals before looking up weekday labels.
+
 - Typeset each cover title, part label and date range on its own line.
 - Use shared checklist wrapping and report text overflow without truncation.
 

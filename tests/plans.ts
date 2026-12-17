@@ -3,6 +3,7 @@ import { print } from "ziran";
 import { buildPlan, defaultConfig } from "../templates";
 import { dateRange, moonPhase, parseDate } from "../calendar";
 import type { PrintSource, PrintPlan } from "../model";
+import { dateLabel } from "../locale";
 
 function check(ok: boolean, label: string) {
   if (!ok) throw new Error("Printing: " + label);
@@ -29,6 +30,25 @@ function nesting(plan: PrintPlan) {
   }
 }
 export function main() {
+  const names = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ];
+  check(
+    dateRange("2026-12-18", "2026-12-31")!.every((date, index) =>
+      dateLabel(0, date).startsWith(names[(index + 4) % 7] + ", "),
+    ) &&
+      dateRange("2027-01-01", "2027-01-31")!.every((date, index) =>
+        dateLabel(0, date).startsWith(names[(index + 4) % 7] + ", "),
+      ) &&
+      dateLabel(0, 20280229) === "Tuesday, 2028-02-29",
+    "all December and January weekdays and leap-day label",
+  );
   const source: PrintSource = {
     kind: "diary",
     id: "fixture",

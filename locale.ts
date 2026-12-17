@@ -1,6 +1,6 @@
 import { createI18n } from "ziran/i18n/i18n";
 import { languageCodes } from "ziran/i18n/languages";
-import { weekday } from "ziran/time/calendar";
+import { dayOrdinal, weekday } from "ziran/time/calendar";
 import { isoDate } from "./calendar";
 import en from "./i18n/en.txt";
 import de from "./i18n/de.txt";
@@ -26,5 +26,5 @@ const catalogs: Record<string, string> = {
 };
 export const t = createI18n(languageCodes.map((code) => catalogs[code] ?? en));
 export function dateLabel(locale: number, date: number): string {
-  return t(locale, "day" + weekday(date)) + ", " + isoDate(date);
+  return t(locale, "day" + weekday(dayOrdinal(date))) + ", " + isoDate(date);
 }
