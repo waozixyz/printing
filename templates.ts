@@ -67,17 +67,15 @@ function coverPage(title: string, subtitle: string): BookPage {
     caption: "",
     hideFolio: true,
     cover: true,
-    rules: [
-      {
-        x: 18,
-        y: 65,
-        width: 112.5,
-        height: 100,
-        heading: title + "\n" + subtitle,
-        lines: 0,
-        columns: "notes",
-      },
-    ],
+    rules: (title + "\n" + subtitle).split("\n").map((heading, index) => ({
+      x: 18,
+      y: 65 + index * 10,
+      width: 112.5,
+      height: 8,
+      heading,
+      lines: 0,
+      columns: "notes" as const,
+    })),
   };
 }
 export function buildPlan(

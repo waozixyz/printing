@@ -68,7 +68,9 @@ export function main() {
     plan.parts.length === 3 && plan.parts.every((p) => p.cover.length === 2),
     "three independently covered parts",
   );
-  const coverDates = plan.parts.map((p) => p.cover[1].rules?.[0].heading ?? "");
+  const coverDates = plan.parts.map(
+    (p) => p.cover[1].rules?.map((section) => section.heading).join("\n") ?? "",
+  );
   check(
     coverDates[0].includes("2027-01-01 — 2027-01-10") &&
       coverDates[1].includes("2027-01-11 — 2027-01-20") &&
