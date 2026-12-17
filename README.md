@@ -8,6 +8,8 @@ supply their own existing content.
 Choose dates, days per page, writing rows and spacing, blank or prefilled
 checkboxes, notes/checklist proportions, moon icons, cover stock and part count.
 Added lined Notes pages and chapter alignment blanks are shown before export.
+Opening settings does not render a PDF. Choose Preview when you want to inspect
+the configured sheets.
 
 Print at 100%, one side at a time. Reload the stack with its first sheet feeding
 first for backs. Test your printer reload orientation with two sheets before a

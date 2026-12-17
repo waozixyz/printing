@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Open print configuration without rendering a PDF preview; render it only when Preview is selected.
+
 - Convert calendar dates to day ordinals before looking up weekday labels.
 
 - Typeset each cover title, part label and date range on its own line.

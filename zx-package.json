@@ -22,7 +22,8 @@
     "ziran/react": "latest",
     "ziran/i18n": "latest",
     "ziran/time": "latest",
-    "ziran/json": "latest"
+    "ziran/json": "latest",
+    "ziran/icons": "latest"
   },
   "assets": [
     "printing.css",

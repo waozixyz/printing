@@ -8,34 +8,43 @@ import {
   DialogContent,
   DialogActions,
   Typography,
-  Alert,
+  Alert
 } from "ziran/mui/material";
 import type { PrintSession } from "./session";
+import { Settings2 } from "ziran/icons/lucide-react";
 import type { PrintConfig, PrintPass } from "./model";
 import { t } from "./locale";
 import "./printing.css";
 
-export function PrintButton(props: { session: PrintSession; label?: string }) {
+export function PrintButton(props: {
+  session: PrintSession;
+  label?: string;
+  configure?: boolean;
+}) {
   return (
     <IconButton
-      aria-label={props.label ?? t(props.session.locale(), "print")}
+      aria-label={
+        props.label ??
+        t(props.session.locale(), props.configure ? "configure" : "print")
+      }
       onClick={props.session.open}
     >
-      <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M6 9V3h12v6M6 17H4V9h16v8h-2M6 14h12v7H6z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width={1.7}
-        />
-      </svg>
+      {props.configure ? (
+        <Settings2 />
+      ) : (
+        <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 9V3h12v6M6 17H4V9h16v8h-2M6 14h12v7H6z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width={1.7}
+          />
+        </svg>
+      )}
     </IconButton>
   );
 }
-export function PrintPanel(props: {
-  session: PrintSession;
-  children?: unknown;
-}) {
+export function PrintPanel(props: { session: PrintSession; children?: unknown }) {
   const session = props.session;
   if (!session.opened.value || !session.config.value)
     return <div onFrame={session.frame} />;
@@ -46,10 +55,7 @@ export function PrintPanel(props: {
     plan = session.plan(),
     part = plan.parts[session.part.value];
   const patch = (change: Partial<PrintConfig>) => session.configure(change);
-  function numeric(
-    key: "daysPerPage" | "lines" | "spacing" | "parts",
-    label: string,
-  ) {
+  function numeric(key: "daysPerPage" | "lines" | "spacing" | "parts", label: string) {
     return (
       <TextField
         id={"printing-" + key}
@@ -60,14 +66,8 @@ export function PrintPanel(props: {
     );
   }
   function toggle(
-    key:
-      | "moons"
-      | "southern"
-      | "cover"
-      | "marks"
-      | "reverseBacks"
-      | "includeCompleted",
-    label: string,
+    key: "moons" | "southern" | "cover" | "marks" | "reverseBacks" | "includeCompleted",
+    label: string
   ) {
     return (
       <label className="printing-toggle">
@@ -80,15 +80,11 @@ export function PrintPanel(props: {
       </label>
     );
   }
-  const selectedLists =
-    config.content === "habits" ? source.habits : source.lists;
-  const image = part ? session.sideImage(session.side.value) : undefined;
+  const selectedLists = config.content === "habits" ? source.habits : source.lists;
+  const image =
+    part && session.preview.value ? session.sideImage(session.side.value) : undefined;
   return (
-    <Dialog
-      open={true}
-      onClose={() => session.close()}
-      className="printing-dialog"
-    >
+    <Dialog open={true} onClose={() => session.close()} className="printing-dialog">
       <DialogTitle>{text("configure") + " · " + source.title}</DialogTitle>
       <DialogContent>
         {props.children}
@@ -118,9 +114,7 @@ export function PrintPanel(props: {
                   {(["notes", "notes_tasks", "tasks"] as const).map((value) => (
                     <Button
                       key={value}
-                      variant={
-                        config.layout === value ? "contained" : "outlined"
-                      }
+                      variant={config.layout === value ? "contained" : "outlined"}
                       aria-pressed={config.layout === value}
                       onClick={() => patch({ layout: value })}
                     >
@@ -134,9 +128,7 @@ export function PrintPanel(props: {
                     {[0.25, 0.5, 0.75].map((value) => (
                       <Button
                         key={value}
-                        variant={
-                          config.notesShare === value ? "contained" : "outlined"
-                        }
+                        variant={config.notesShare === value ? "contained" : "outlined"}
                         aria-pressed={config.notesShare === value}
                         onClick={() => patch({ notesShare: value })}
                       >
@@ -154,9 +146,7 @@ export function PrintPanel(props: {
                   {(["blank", "lists", "habits"] as const).map((value) => (
                     <Button
                       key={value}
-                      variant={
-                        config.content === value ? "contained" : "outlined"
-                      }
+                      variant={config.content === value ? "contained" : "outlined"}
                       disabled={
                         (value === "habits" && !source.habits?.length) ||
                         (value === "lists" && !source.lists?.length)
@@ -166,8 +156,7 @@ export function PrintPanel(props: {
                         patch({
                           content: value,
                           list: 0,
-                          layout:
-                            value === "blank" ? config.layout : "notes_tasks",
+                          layout: value === "blank" ? config.layout : "notes_tasks"
                         })
                       }
                     >
@@ -180,9 +169,7 @@ export function PrintPanel(props: {
                     {selectedLists?.map((list, index) => (
                       <Button
                         key={index}
-                        variant={
-                          index === config.list ? "contained" : "outlined"
-                        }
+                        variant={index === config.list ? "contained" : "outlined"}
                         aria-pressed={index === config.list}
                         onClick={() => patch({ list: index })}
                       >
@@ -260,14 +247,21 @@ export function PrintPanel(props: {
               <>
                 <div>
                   {toggle("marks", "marks")}
-                  {config.booklet
-                    ? toggle("reverseBacks", "reverse")
-                    : undefined}
+                  {config.booklet ? toggle("reverseBacks", "reverse") : undefined}
                 </div>
               </>
             ) : undefined}
           </div>
           <div className="printing-preview mui-stack">
+            {!session.preview.value ? (
+              <Button
+                onClick={() => {
+                  session.preview.value = true;
+                }}
+              >
+                {text("preview")}
+              </Button>
+            ) : undefined}
             {plan.error ? (
               <Alert severity="error">{text(plan.error)}</Alert>
             ) : undefined}
@@ -275,9 +269,7 @@ export function PrintPanel(props: {
               {plan.parts.map((binding, index) => (
                 <Button
                   key={index}
-                  variant={
-                    session.part.value === index ? "contained" : "outlined"
-                  }
+                  variant={session.part.value === index ? "contained" : "outlined"}
                   onClick={() => session.selectPart(index)}
                 >
                   {text("part") + " " + (index + 1)}
@@ -290,9 +282,7 @@ export function PrintPanel(props: {
                   " " +
                   text("pages") +
                   " · " +
-                  String(
-                    config.booklet ? part.pages.length / 4 : part.pages.length,
-                  ) +
+                  String(config.booklet ? part.pages.length / 4 : part.pages.length) +
                   " " +
                   text("sheets") +
                   " · " +
@@ -311,9 +301,7 @@ export function PrintPanel(props: {
                 .map((pass) => (
                   <Button
                     key={pass}
-                    variant={
-                      session.pass.value === pass ? "contained" : "outlined"
-                    }
+                    variant={session.pass.value === pass ? "contained" : "outlined"}
                     aria-pressed={session.pass.value === pass}
                     onClick={() => session.selectPass(pass)}
                   >
@@ -321,7 +309,7 @@ export function PrintPanel(props: {
                   </Button>
                 ))}
             </div>
-            {part ? (
+            {part && session.preview.value ? (
               <div
                 className="printing-preview-paper"
                 style={
@@ -384,9 +372,7 @@ export function PrintPanel(props: {
       <DialogActions className="printing-actions">
         <Button onClick={() => session.close()}>{text("close")}</Button>
         <Button
-          disabled={
-            !!plan.error || (config.cover && !session.stockConfirmed.value)
-          }
+          disabled={!!plan.error || (config.cover && !session.stockConfirmed.value)}
           onClick={() => session.exportDirectory()}
         >
           {text("export")}

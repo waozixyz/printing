@@ -6,7 +6,7 @@ import {
   previewBookSide,
   printBookPdf,
   collectPrintFiles,
-  openPrintPdf,
+  openPrintPdf
 } from "ziran/print/print";
 import type { BookLayout, BookPage } from "ziran/print/print";
 import printFont from "./print-font.bin";
@@ -20,9 +20,10 @@ export function createPrintSession(
     locale?: () => number;
     font?: Resource;
     onClose?: () => void;
-  } = {},
+  } = {}
 ) {
   const opened = signal(false),
+    preview = signal(false),
     config = signal<PrintConfig | undefined>(undefined),
     part = signal(0),
     pass = signal<PrintPass>("fronts"),
@@ -34,6 +35,7 @@ export function createPrintSession(
     directory = "";
   const images = new Map<string, Resource>();
   let renderedOpen = false,
+    renderedPreview = false,
     renderedConfig: PrintConfig | undefined,
     renderedPart = 0,
     renderedPass: PrintPass = "fronts",
@@ -44,6 +46,7 @@ export function createPrintSession(
   const key = (value: PrintSource) => value.kind + ":" + value.id;
   function close() {
     opened.value = false;
+    preview.value = false;
     current = undefined;
     identity = "";
     images.clear();
@@ -55,8 +58,8 @@ export function createPrintSession(
     const value = source();
     if (!value) return;
     current = value;
-    stockConfirmed.value =
-      value.kind !== "book" || !!value.book?.pages[0]?.poster;
+    preview.value = false;
+    stockConfirmed.value = value.kind !== "book" || !!value.book?.pages[0]?.poster;
     identity = key(value);
     const defaults = defaultConfig(value),
       stored = readData<string>("printing", identity, "");
@@ -88,6 +91,7 @@ export function createPrintSession(
     }
     const changed =
       renderedOpen !== opened.value ||
+      renderedPreview !== preview.value ||
       renderedConfig !== config.value ||
       renderedPart !== part.value ||
       renderedPass !== pass.value ||
@@ -95,6 +99,7 @@ export function createPrintSession(
       renderedStatus !== status.value ||
       renderedStock !== stockConfirmed.value;
     renderedOpen = opened.value;
+    renderedPreview = preview.value;
     renderedConfig = config.value;
     renderedPart = part.value;
     renderedPass = pass.value;
@@ -137,7 +142,7 @@ export function createPrintSession(
             config.value,
             (date) => dateLabel(language, date),
             t(language, "notes"),
-            t(language, config.value.content === "habits" ? "habits" : "tasks"),
+            t(language, config.value.content === "habits" ? "habits" : "tasks")
           )
         : { parts: [], days: 0, error: "source" };
     return cachedPlan;
@@ -151,7 +156,7 @@ export function createPrintSession(
       staples: value?.marks ?? true,
       simplex: true,
       turns: value?.turns ?? 1,
-      moonSouthern: value?.southern ?? true,
+      moonSouthern: value?.southern ?? true
     };
   }
   function pages(): BookPage[] {
@@ -179,8 +184,8 @@ export function createPrintSession(
               : config.value?.stock === "yellow"
                 ? "#f4dd80"
                 : "#ffffff"
-            : "#ffffff",
-      },
+            : "#ffffff"
+      }
     );
     if (image) {
       if (images.size >= 12) images.clear();
@@ -214,12 +219,7 @@ export function createPrintSession(
       for (const which of ["cover", "fronts", "backs"] as PrintPass[]) {
         const pages = result.parts[i][which];
         if (!pages.length) continue;
-        const path = exportBookPdf(
-          pages,
-          result.parts[i].title,
-          font(),
-          settings(),
-        );
+        const path = exportBookPdf(pages, result.parts[i].title, font(), settings());
         if (!path) {
           status.value = t(locale(), "failed");
           return undefined;
@@ -230,14 +230,14 @@ export function createPrintSession(
     const names = {
       cover: "01_cover.pdf",
       fronts: "02_body_fronts.pdf",
-      backs: "03_body_backs.pdf",
+      backs: "03_body_backs.pdf"
     };
     const root = collectPrintFiles(
       outputs.map((output) => ({
         path: output.path,
-        name: "part_" + (output.part + 1) + "/" + names[output.pass],
+        name: "part_" + (output.part + 1) + "/" + names[output.pass]
       })),
-      current.title,
+      current.title
     );
     if (!root) {
       status.value = t(locale(), "failed");
@@ -253,7 +253,7 @@ export function createPrintSession(
     const names = {
       cover: "01_cover.pdf",
       fronts: "02_body_fronts.pdf",
-      backs: "03_body_backs.pdf",
+      backs: "03_body_backs.pdf"
     };
     const path = root + "/part_" + (part.value + 1) + "/" + names[pass.value];
     return plan().parts[part.value]?.[pass.value].length ? path : undefined;
@@ -272,6 +272,7 @@ export function createPrintSession(
   }
   return {
     opened,
+    preview,
     config,
     part,
     pass,
@@ -292,7 +293,7 @@ export function createPrintSession(
     exportDirectory,
     revealPass,
     printPass,
-    source: () => current,
+    source: () => current
   };
 }
 export type PrintSession = ReturnType<typeof createPrintSession>;
