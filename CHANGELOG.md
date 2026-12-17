@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Read ISO dates without a regular expression, so opening Print no longer
+  crashes on Android.
+
 - Open print configuration without rendering a PDF preview; render it only when Preview is selected.
 
 - Convert calendar dates to day ordinals before looking up weekday labels.

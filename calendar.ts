@@ -1,6 +1,14 @@
 import { calendarDate, dayOrdinal } from "ziran/time/calendar";
+function isoShape(text: string): boolean {
+  if (text.length !== 10) return false;
+  for (let i = 0; i < 10; i++) {
+    const code = text.charCodeAt(i);
+    if (i === 4 || i === 7 ? code !== 45 : code < 48 || code > 57) return false;
+  }
+  return true;
+}
 export function parseDate(text: string): number | undefined {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return undefined;
+  if (!isoShape(text)) return undefined;
   const date =
     Number(text.slice(0, 4)) * 10000 +
     Number(text.slice(5, 7)) * 100 +
