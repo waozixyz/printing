@@ -4,7 +4,12 @@ export function imposePart(
   pages: BookPage[],
   cover: BookPage[],
   reverse = false,
-) {
+): {
+  cover: BookPage[];
+  fronts: BookPage[];
+  backs: BookPage[];
+  error?: string;
+} {
   if (!pages.length || pages.length % 4)
     return {
       cover,

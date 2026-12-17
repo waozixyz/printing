@@ -240,7 +240,9 @@ export function buildPlan(
       cover = [
         back
           ? { ...back, caption: back.caption, hideFolio: true, cover: true }
-          : coverPage(source.title, range),
+          : source.kind === "book"
+            ? { caption: "", blank: true, hideFolio: true, cover: true }
+            : coverPage(source.title, range),
         front
           ? {
               ...front,

@@ -10,6 +10,8 @@ const session = createPrintSession(() => ({
   kind: kind.value,
   id: "standalone:" + kind.value,
   title: t(0, kind.value === "diary" ? "notes" : "lists"),
+  lists:
+    kind.value === "lists" ? [{ title: t(0, "lists"), items: [] }] : undefined,
   range: { start: "2027-01-01", end: "2027-01-31" },
 }));
 export default (

@@ -13,6 +13,6 @@ Print at 100%, one side at a time. Reload the stack with its first sheet feeding
 first for backs. Test your printer reload orientation with two sheets before a
 whole booklet. Physical printer reload has not been verified by this project.
 
-Development verification: TypeScript and formatting pass. Native booklet export,
-mobile layout and Android integration are still under active verification.
+Development verification: TypeScript and formatting pass. The native app builds and the booklet plan regression suite passes. Physical
+PDF export, mobile layout and Android integration are still under verification.
 The initial package commit exists to let consumers declare the real dependency.

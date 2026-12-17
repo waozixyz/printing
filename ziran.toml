@@ -6,7 +6,7 @@ sequence = 1
 ui = true
 
 [dependencies]
-"ziran/print" = "27457d30432d5d76869fd41ac650dbc8d86c47f5"
+"ziran/print" = "66b19a262e8230e8b588c6e48bb7a9c091e32a62"
 "ziran/process" = "333f5d3eb04f2ab828c2c5f465bb9e925bbadf76"
 "ziran/mui" = "6f0ff8df55cf6afda24ba7e09c1168263df037f3"
 "ziran/i18n" = "1621a1c2c0e52de60166ba16be4c4991d5e087b7"
@@ -20,3 +20,13 @@ ui = true
 "ziran/i18n" = "../../ziran/modules/i18n"
 "ziran/time" = "../../ziran/modules/time"
 "ziran/json" = "../../ziran/modules/json"
+"ziran/bytes" = "../../ziran/modules/bytes"
+"ziran/color" = "../../ziran/modules/color"
+"ziran/text" = "../../ziran/modules/text"
+"ziran/icons" = "../../ziran/modules/icons"
+"ziran/ui" = "../../ziran/modules/ui"
+"ziran/scroll" = "../../ziran/modules/scroll"
+"ziran/host" = "../../ziran/modules/host"
+"ziran/react" = "../../ziran/modules/react"
+"ziran/websocket" = "../../ziran/modules/websocket"
+"ziran/theme" = "../../ziran/modules/theme"
